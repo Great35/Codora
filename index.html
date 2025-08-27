@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codora - AI-Powered Development Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        .glow {
+            box-shadow: 0 0 10px rgba(0, 255, 213, 0.7);
+        }
+        .glow-text {
+            text-shadow: 0 0 8px rgba(0, 255, 213, 0.7);
+        }
+        .sidebar-item:hover {
+            background-color: rgba(0, 255, 213, 0.1);
+            border-left: 3px solid #00FFD5;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 255, 213, 0.3);
+        }
+        .category-card:hover {
+            transform: scale(1.03);
+        }
+        .wizard-step {
+            display: none;
+        }
+        .wizard-step.active {
+            display: block;
+        }
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #2D3748;
+            border: 2px solid #2D3748;
+        }
+        .progress-dot.active {
+            background-color: #00FFD5;
+            border-color: #00FFD5;
+        }
+        .progress-dot.completed {
+            background-color: #00FFD5;
+            border-color: #00FFD5;
+        }
+        .progress-line {
+            height: 2px;
+            background-color: #2D3748;
+        }
+        .progress-line.active {
+            background-color: #00FFD5;
+        }
+        .progress-line.completed {
+            background-color: #00FFD5;
+        }
+        .preview-container {
+            background-image: 
+                linear-gradient(to right, rgba(13, 27, 42, 0.9), rgba(13, 27, 42, 0.9)),
+                url('data:image/svg+xml;utf8,<svg width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h20v20H0z" fill="none"/><path d="M10 10l-5-5m5 5l5-5m-5 5l-5 5m5-5l5 5" stroke="%2300FFD5" stroke-width="0.5" opacity="0.3"/></svg>');
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans min-h-screen">
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="flex flex-col min-h-screen">
+        <!-- Top Bar -->
+        <header class="bg-gray-800 py-4 px-6 flex justify-between items-center border-b border-gray-700">
+            <div class="flex items-center space-x-4">
+                <div class="text-2xl font-bold glow-text">
+                    <span class="text-cyan-400">C</span>odora
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="settings-btn" class="p-2 rounded-full hover:bg-gray-700 transition-colors">
+                    <i class="fas fa-cog text-gray-400 hover:text-cyan-400"></i>
+                </button>
+                <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center">
+                    <span class="text-xs font-bold">U</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6">
+            <div class="max-w-6xl mx-auto">
+                <h1 class="text-3xl font-bold mb-8">Welcome to Codora</h1>
+                
+                <!-- Action Buttons -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                    <button id="new-project-btn" class="bg-cyan-600 hover:bg-cyan-700 text-white py-4 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-3">
+                        <i class="fas fa-plus-circle text-xl"></i>
+                        <span class="text-lg font-medium">Create New Project</span>
+                    </button>
+                    <button class="bg-gray-800 hover:bg-gray-700 border border-gray-700 text-white py-4 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-3">
+                        <i class="fas fa-folder-open text-xl"></i>
+                        <span class="text-lg font-medium">Open Existing Project</span>
+                    </button>
+                    <button class="bg-gray-800 hover:bg-gray-700 border border-gray-700 text-white py-4 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-3">
+                        <i class="fas fa-store text-xl"></i>
+                        <span class="text-lg font-medium">Templates Marketplace</span>
+                    </button>
+                </div>
+                
+                <!-- Recent Projects -->
+                <h2 class="text-xl font-semibold mb-4 text-gray-300">Recent Projects</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Project Card 1 -->
+                    <div class="project-card bg-gray-800 rounded-lg overflow-hidden border border-gray-700 transition-all duration-300 cursor-pointer">
+                        <div class="h-40 bg-gradient-to-r from-cyan-900 to-gray-800 flex items-center justify-center">
+                            <i class="fas fa-globe text-5xl text-cyan-400"></i>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-lg mb-1">E-commerce Store</h3>
+                            <p class="text-gray-400 text-sm mb-2">Web App - React/Node.js</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-gray-500">Last modified: 2 days ago</span>
+                                <button class="text-cyan-400 hover:text-cyan-300">
+                                    <i class="fas fa-ellipsis-h"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project Card 2 -->
+                    <div class="project-card bg-gray-800 rounded-lg overflow-hidden border border-gray-700 transition-all duration-300 cursor-pointer">
+                        <div class="h-40 bg-gradient-to-r from-purple-900 to-gray-800 flex items-center justify-center">
+                            <i class="fas fa-robot text-5xl text-purple-400"></i>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-lg mb-1">Smart Home Controller</h3>
+                            <p class="text-gray-400 text-sm mb-2">IoT - Python/Raspberry Pi</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-gray-500">Last modified: 1 week ago</span>
+                                <button class="text-cyan-400 hover:text-cyan-300">
+                                    <i class="fas fa-ellipsis-h"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project Card 3 -->
+                    <div class="project-card bg-gray-800 rounded-lg overflow-hidden border border-gray-700 transition-all duration-300 cursor-pointer">
+                        <div class="h-40 bg-gradient-to-r from-blue-900 to-gray-800 flex items-center justify-center">
+                            <i class="fas fa-mobile-alt text-5xl text-blue-400"></i>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-lg mb-1">Fitness Tracker</h3>
+                            <p class="text-gray-400 text-sm mb-2">Mobile App - Flutter</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-gray-500">Last modified: 3 days ago</span>
+                                <button class="text-cyan-400 hover:text-cyan-300">
+                                    <i class="fas fa-ellipsis-h"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Software Catalog -->
+    <div id="software-catalog" class="hidden min-h-screen flex-col">
+        <!-- Top Bar -->
+        <header class="bg-gray-800 py-4 px-6 flex justify-between items-center border-b border-gray-700">
+            <div class="flex items-center space-x-4">
+                <button id="back-to-dashboard" class="p-2 rounded-full hover:bg-gray-700 transition-colors">
+                    <i class="fas fa-arrow-left text-gray-400 hover:text-cyan-400"></i>
+                </div>
+                <div class="text-2xl font-bold glow-text">
+                    <span class="text-cyan-400">C</span>odora
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="p-2 rounded-full hover:bg-gray-700 transition-colors">
+                    <i class="fas fa-cog text-gray-400 hover:text-cyan-400"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6">
+            <div class="max-w-6xl mx-auto">
+                <h1 class="text-3xl font-bold mb-8">Choose Project Type</h1>
+                
+                <!-- Categories Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Web Apps -->
+                    <div class="category-card bg-gray-800 rounded-lg p-6 border border-gray-700 transition-all duration-300 cursor-pointer hover:border-cyan-400" data-category="web">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-cyan-900 flex items-center justify-center">
+                                <i class="fas fa-globe text-2xl text-cyan-400"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold">Web Apps</h3>
+                        </div>
+                        <p class="text-gray-400 mb-4">Build responsive websites and web applications with modern frameworks.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">React</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Vue</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Angular</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Node.js</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Desktop Apps -->
+                    <div class="category-card bg-gray-800 rounded-lg p-6 border border-gray-700 transition-all duration-300 cursor-pointer hover:border-cyan-400" data-category="desktop">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-purple-900 flex items-center justify-center">
+                                <i class="fas fa-desktop text-2xl text-purple-400"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold">Desktop Apps</h3>
+                        </div>
+                        <p class="text-gray-400 mb-4">Create cross-platform desktop applications for Windows, macOS, and Linux.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Electron</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Qt</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">JavaFX</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">.NET</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Mobile Apps -->
+                    <div class="category-card bg-gray-800 rounded-lg p-6 border border-gray-700 transition-all duration-300 cursor-pointer hover:border-cyan-400" data-category="mobile">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-blue-900 flex items-center justify-center">
+                                <i class="fas fa-mobile-alt text-2xl text-blue-400"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold">Mobile Apps</h3>
+                        </div>
+                        <p class="text-gray-400 mb-4">Develop native or cross-platform mobile applications for iOS and Android.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Flutter</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">React Native</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Swift</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Kotlin</span>
+                        </div>
+                    </div>
+                    
+                    <!-- AI Tools -->
+                    <div class="category-card bg-gray-800 rounded-lg p-6 border border-gray-700 transition-all duration-300 cursor-pointer hover:border-cyan-400" data-category="ai">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-green-900 flex items-center justify-center">
+                                <i class="fas fa-brain text-2xl text-green-400"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold">AI Tools</h3>
+                        </div>
+                        <p class="text-gray-400 mb-4">Build intelligent applications with machine learning and AI capabilities.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">TensorFlow</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">PyTorch</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">NLP</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Computer Vision</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Robotics / IoT -->
+                    <div class="category-card bg-gray-800 rounded-lg p-6 border border-gray-700 transition-all duration-300 cursor-pointer hover:border-cyan-400" data-category="robotics">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-red-900 flex items-center justify-center">
+                                <i class="fas fa-robot text-2xl text-red-400"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold">Robotics / IoT</h3>
+                        </div>
+                        <p class="text-gray-400 mb-4">Create applications for robotics, drones, smart devices and IoT ecosystems.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">ROS</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Arduino</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Raspberry Pi</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">MQTT</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Games -->
+                    <div class="category-card bg-gray-800 rounded-lg p-6 border border-gray-700 transition-all duration-300 cursor-pointer hover:border-cyan-400" data-category="games">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-yellow-900 flex items-center justify-center">
+                                <i class="fas fa-gamepad text-2xl text-yellow-400"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold">Games</h3>
+                        </div>
+                        <p class="text-gray-400 mb-4">Develop 2D, 3D, AR/VR games for multiple platforms and devices.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Unity</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Unreal</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Godot</span>
+                            <span class="px-2 py-1 bg-gray-700 rounded text-xs">Phaser</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Project Wizard -->
+    <div id="project-wizard" class="hidden min-h-screen flex-col">
+        <!-- Top Bar -->
+        <header class="bg-gray-800 py-4 px-6 flex justify-between items-center border-b border-gray-700">
+            <div class="flex items-center space-x-4">
+                <button id="back-to-catalog" class="p-2 rounded-full hover:bg-gray-700 transition-colors">
+                    <i class="fas fa-arrow-left text-gray-400 hover:text-cyan-400"></i>
+                </div>
+                <div class="text-2xl font-bold glow-text">
+                    <span class="text-cyan-400">C</span>odora
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="p-2 rounded-full hover:bg-gray-700 transition-colors">
+                    <i class="fas fa-cog text-gray-400 hover:text-cyan-400"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="bg-gray-800 py-3 px-6 border-b border-gray-700">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center space-x-2">
+                        <div class="progress-dot completed" data-step="1"></div>
+                        <span class="text-xs text-gray-400">Project Basics</span>
+                    </div>
+                    <div class="progress-line flex-1 mx-2 completed"></div>
+                    <div class="flex items-center space-x-2">
+                        <div class="progress-dot active" data-step="2"></div>
+                        <span class="text-xs text-gray-400">Page Structure</span>
+                    </div>
+                    <div class="progress-line flex-1 mx-2"></div>
+                    <div class="flex items-center space-x-2">
+                        <div class="progress-dot" data-step="3"></div>
+                        <span class="text-xs text-gray-400">UI/UX Design</span>
+                    </div>
+                    <div class="progress-line flex-1 mx-2"></div>
+                    <div class="flex items-center space-x-2">
+                        <div class="progress-dot" data-step="4"></div>
+                        <span class="text-xs text-gray-400">Backend</span>
+                    </div>
+                    <div class="progress-line flex-1 mx-2"></div>
+                    <div class="flex items-center space-x-2">
+                        <div class="progress-dot" data-step="5"></div>
+                        <span class="text-xs text-gray-400">AI Modules</span>
+                    </div>
+                    <div class="progress-line flex-1 mx-2"></div>
+                    <div class="flex items-center space-x-2">
+                        <div class="progress-dot" data-step="6"></div>
+                        <span class="text-xs text-gray-400">Robotics</span>
+                    </div>
+                    <div class="progress-line flex-1 mx-2"></div>
+                    <div class="flex items-center space-x-2">
+                        <div class="progress-dot" data-step="7"></div>
+                        <span class="text-xs text-gray-400">Export</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Left Panel - Wizard Steps -->
+                <div class="lg:col-span-2 bg-gray-800 rounded-lg border border-gray-700 p-6">
+                    <!-- Step 1 - Project Basics -->
+                    <div class="wizard-step active" data-step="1">
+                        <h2 class="text-2xl font-bold mb-6 text-cyan-400">Project Basics</h2>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-gray-300 mb-2">Project Name</label>
+                                <input type="text" class="w-full bg-gray-700 border border-gray-600 rounded px-4 py-2 focus:border-cyan-400 focus:outline-none" placeholder="My Awesome Project">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-300 mb-2">Description / Vision</label>
+                                <textarea class="w-full bg-gray-700 border border-gray-600 rounded px-4 py-2 focus:border-cyan-400 focus:outline-none" rows="3" placeholder="Describe what you want to build..."></textarea>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-300 mb-2">Target Platform</label>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                    <button class="platform-option bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded px-4 py-3 text-center transition-colors">
+                                        <i class="fas fa-globe block text-2xl mb-2 text-blue-400"></i>
+                                        <span>Web</span>
+                                    </button>
+                                    <button class="platform-option bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded px-4 py-3 text-center transition-colors">
+                                        <i class="fas fa-desktop block text-2xl mb-2 text-purple-400"></i>
+                                        <span>Desktop</span>
+                                    </button>
+                                    <button class="platform-option bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded px-4 py-3 text-center transition-colors">
+                                        <i class="fas fa-mobile-alt block text-2xl mb-2 text-green-400"></i>
+                                        <span>Mobile</span>
+                                    </button>
+                                    <button class="platform-option bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded px-4 py-3 text-center transition-colors">
+                                        <i class="fas fa-robot block text-2xl mb-2 text-red-400"></i>
+                                        <span>Robotics</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-300 mb-2">Language/Framework Preference</label>
+                                <select class="w-full bg-gray-700 border border-gray-600 rounded px-4 py-2 focus:border-cyan-400 focus:outline-none">
+                                    <option value="">Select a framework</option>
+                                    <option value="react">React</option>
+                                    <option value="vue">Vue.js</option>
+                                    <option value="angular">Angular</option>
+                                    <option value="node">Node.js</option>
+                                    <option value="python">Python</option>
+                                    <option value="flutter">Flutter</option>
+                                    <option value="c++">C++</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2 - Page Structure -->
+                    <div class="wizard-step" data-step="2">
+                        <h2 class="text-2xl font-bold mb-6 text-cyan-400">Page Structure</h2>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-gray-300 mb-2">Number of Pages</label>
+                                <input type="number" min="1" max="20" class="w-full bg-gray-700 border border-gray-600 rounded px-4 py-2 focus:border-cyan-400 focus:outline-none" value="3">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-300 mb-2">Page Names</label>
+                                <div class="space-y-3" id="page-names-container">
+                                    <input type="text" class="w-full bg-gray-700 border border-gray-600 rounded px-4 py-2 focus:border-cyan-400 focus:outline-none" placeholder="Home">
+                                    <input type="text" class="w-full bg-gray-700 border border-gray-600 rounded px-4 py-2 focus:border-cyan-400 focus:outline-none" placeholder="About">
+                                    <input type="text" class="w-full bg-gray-700 border border-gray-600 rounded px-4 py-2 focus:border-cyan-400 focus:outline-none" placeholder="Contact">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-300 mb-2">Page Layout Style</label>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <button class="layout-option bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded px-4 py-3 text-center transition-colors">
+                                        <i class="fas fa-paint-brush block text-2xl mb-2 text-blue-400"></i>
+                                        <span>Modern</span>
+                                    </button>
+                                    <button class="layout-option bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded px-4 py-3 text-center transition-colors">
+                                        <i class="fas fa-brush block text-2xl mb-2 text-purple-400"></i>
+                                        <span>Minimalist</span>
+                                    </button>
+                                    <button class="layout-option bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded px-4 py-3 text-center transition-colors">
+                                        <i class="fas fa-atom block text-2xl mb-2 text-cyan-400"></i>
+                                        <span>Futuristic</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-300 mb-2">Page Animations</label>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <button class="animation-option bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded px-4 py-3 text-center transition-colors">
+                                        <i class="fas fa-eye block text-2xl mb-2 text-green-400"></i>
+                                        <span>Fade</span>
+                                    </button>
+                                    <button class="animation-option bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded px-4 py-3 text-center transition-colors">
+                                        <i class="fas fa-exchange-alt block text-2xl mb-2 text-yellow-400"></i>
+                                        <span>Slide</span>
+                                    </button>
+                                    <button class="animation-option bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded px-4 py-3 text-center transition-colors">
+                                        <i class="fas fa-magic block text-2xl mb-2 text-red-400"></i>
+                                        <span>Hover Effects</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3 - UI/UX Design -->
+                    <div class="wizard-step" data-step="3">
+                        <h2 class="text-2xl font-bold mb-6 text-cyan-400">UI/UX Design</h2>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-gray-300 mb-2">Color Palette</label>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <div>
+                                        <label class="block text-gray-300 mb-1 text-sm">Primary</label>
+                                        <div class="flex items-center">
+                                            <input type="color" class="w-10 h-10 rounded border border-gray-600" value="#0D1B2A">
+                                            <input type="text" class="ml-2 bg-gray-700 border border-gray-600 rounded px-3 py-1 text-sm w-24" value="#0D1B2A">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-300 mb-1 text-sm">Accent</label>
+                                        <div class="flex items-center">
+                                            <input type="color" class="w-10 h-10 rounded border border-gray-600" value="#00FFD5">
+                                            <input type="text" class="ml-2 bg-gray-700 border border-gray-600 rounded px-3 py-1 text-sm w-24" value="#00FFD5">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-300 mb-1 text-sm">Background</label>
+                                        <div class="flex items-center">
+                                            <input type="color" class="w-10 h-10 rounded border border-gray-600" value="#1A1A2E">
+                                            <input type="text" class="ml-2 bg-gray-700 border border-gray-600 rounded px-3 py-1 text-sm w-24" value="#1A1A2E">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-300 mb-2">Font Selection</label>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <button class="font-option bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded px-4 py-3 text-center transition-colors">
+                                        <span class="block text-xl mb-2 font-sans">Modern</span>
+                                        <span class="text-xs">Sans-serif</span>
+                                    </button>
+                                    <button class="font-option bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded px-4 py-3 text-center transition-colors">
+                                        <span class="block text-xl mb-2 font-serif">Classic</span>
+                                        <span class="text-xs">Serif</span>
+                                    </button>
+                                    <button class="font-option bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded px-4 py-3 text-center transition-colors">
+                                        <span class="block text-xl mb-2 font-mono">Futuristic</span>
+                                        <span class="text-xs">Monospace</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-300 mb-2">Theme</label>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <button class="theme-option bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded px-4 py-3 text-center transition-colors">
+                                        <i class="fas fa-sun block text-2xl mb-2 text-yellow-400"></i>
+                                        <span>Light</span>
+                                    </button>
+                                    <button class="theme-option bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded px-4 py-3 text-center transition-colors">
+                                        <i class="fas fa-moon block text-2xl mb-2 text-blue-400"></i>
+                                        <span>Dark</span>
+                                    </button>
+                                    <button class="theme-option bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded px-4 py-3 text-center transition-colors">
+                                        <i class="fas fa-palette block text-2xl mb-2 text-cyan-400"></i>
+                                        <span>Custom</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-300 mb-2">Component Style</label>
+                                <div class="grid grid-cols-4 gap-3">
+                                    <button class="component-option bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded px-4 py-3 text-center transition-colors">
+                                        <i class="fas fa-square block text-2xl mb-2 text-blue-400"></i>
+                                        <span class="text-xs">Buttons</span>
+                                    </button>
+                                    <button class="component-option bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded px-4 py-3 text-center transition-colors">
+                                        <i class="fas fa-id-card block text-2xl mb-2 text-purple-400"></i>
+                                        <span class="text-xs">Cards</span>
+                                    </button>
+                                    <button class="component-option bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded px-4 py-3 text-center transition-colors">
+                                        <i class="fas fa-keyboard block text-2xl mb-2 text-green-400"></i>
+                                        <span class="text-xs">Inputs</span>
+                                    </button>
+                                    <button class="component-option bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded px-4 py-3 text-center transition-colors">
+                                        <i class="fas fa-bars block text-2xl mb-2 text-red-400"></i>
+                                        <span class="text-xs">Nav</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation Buttons -->
+                    <div class="flex justify-between mt-8 pt-6 border-t border-gray-700">
+                        <button class="wizard-prev-btn bg-gray-700 hover:bg-gray-600 text-white py-2 px-6 rounded transition-colors">
+                            <i class="fas fa-arrow-left mr-2"></i> Previous
+                        </button>
+                        <button class="wizard-next-btn bg-cyan-600 hover:bg-cyan-700 text-white py-2 px-6 rounded transition-colors">
+                            Next <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Right Panel - Preview -->
+                <div class="preview-container rounded-lg border border-gray-700 overflow-hidden">
+                    <div class="p-4 border-b border-gray-700 bg-gray-800">
+                        <h3 class="font-semibold text-cyan-400">Live Preview</h3>
+                    </div>
+                    <div class="p-4">
+                        <div class="bg-gray-800 rounded-lg p-4 mb-4">
+                            <div class="flex justify-between items-center mb-3">
+                                <div class="text-sm text-gray-400">Preview will update as you configure your project</div>
+                                <button class="text-cyan-400 hover:text-cyan-300 text-sm">
+                                    <i class="fas fa-sync-alt mr-1"></i> Refresh
+                                </button>
+                            </div>
+                            <div class="bg-gray-900 rounded p-4 h-64 flex items-center justify-center">
+                                <div class="text-center">
+                                    <i class="fas fa-laptop-code text-4xl text-gray-600 mb-3"></i>
+                                    <p class="text-gray-500">Project preview will appear here</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-800 rounded-lg p-4">
+                            <h4 class="font-medium mb-3 text-gray-300">Configuration Summary</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-400">Project Type:</span>
+                                    <span class="text-gray-300">Web Application</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-400">Framework:</span>
+                                    <span class="text-gray-300">React</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-400">Pages:</span>
+                                    <span class="text-gray-300">3 (Home, About, Contact)</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-400">Theme:</span>
+                                    <span class="text-gray-300">Dark</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Auto-Generate & Preview -->
+    <div id="generate-preview" class="hidden min-h-screen flex-col">
+        <!-- Top Bar -->
+        <header class="bg-gray-800 py-4 px-6 flex justify-between items-center border-b border-gray-700">
+            <div class="flex items-center space-x-4">
+                <button id="back-to-wizard" class="p-2 rounded-full hover:bg-gray-700 transition-colors">
+                    <i class="fas fa-arrow-left text-gray-400 hover:text-cyan-400"></i>
+                </div>
+                <div class="text-2xl font-bold glow-text">
+                    <span class="text-cyan-400">C</span>odora
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="p-2 rounded-full hover:bg-gray-700 transition-colors">
+                    <i class="fas fa-cog text-gray-400 hover:text-cyan-400"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Left Panel - Generated Code Preview -->
+                <div class="lg:col-span-2 bg-gray-800 rounded-lg border border-gray-700 overflow-hidden">
+                    <div class="p-4 border-b border-gray-700 flex justify-between items-center">
+                        <h2 class="text-xl font-bold text-cyan-400">Generated Project</h2>
+                        <div class="flex space-x-2">
+                            <button class="bg-gray-700 hover:bg-gray-600 text-white py-1 px-3 rounded text-sm">
+                                <i class="fas fa-code mr-1"></i> View Code
+                            </button>
+                            <button class="bg-gray-700 hover:bg-gray-600 text-white py-1 px-3 rounded text-sm">
+                                <i class="fas fa-folder-open mr-1"></i> File Structure
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="mb-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 class="font-medium text-gray-300">Project Files</h3>
+                                <div class="text-sm text-gray-500">React + Node.js</div>
+                            </div>
+                            <div class="bg-gray-900 rounded p-3">
+                                <div class="text-sm font-mono text-gray-400">
+                                    <div class="flex items-center py-1 pl-2 hover:bg-gray-800 rounded">
+                                        <i class="fas fa-folder text-yellow-400 mr-2"></i> src/
+                                    </div>
+                                    <div class="flex items-center py-1 pl-6 hover:bg-gray-800 rounded">
+                                        <i class="fas fa-folder text-yellow-400 mr-2"></i> components/
+                                    </div>
+                                    <div class="flex items-center py-1 pl-10 hover:bg-gray-800 rounded">
+                                        <i class="fas fa-file-code text-blue-400 mr-2"></i> Navbar.jsx
+                                    </div>
+                                    <div class="flex items-center py-1 pl-10 hover:bg-gray-800 rounded">
+                                        <i class="fas fa-file-code text-blue-400 mr-2"></i> Footer.jsx
+                                    </div>
+                                    <div class="flex items-center py-1 pl-6 hover:bg-gray-800 rounded">
+                                        <i class="fas fa-folder text-yellow-400 mr-2"></i> pages/
+                                    </div>
+                                    <div class="flex items-center py-1 pl-10 hover:bg-gray-800 rounded">
+                                        <i class="fas fa-file-code text-blue-400 mr-2"></i> Home.jsx
+                                    </div>
+                                    <div class="flex items-center py-1 pl-10 hover:bg-gray-800 rounded">
+                                        <i class="fas fa-file-code text-blue-400 mr-2"></i> About.jsx
+                                    </div>
+                                    <div class="flex items-center py-1 pl-10 hover:bg-gray-800 rounded">
+                                        <i class="fas fa-file-code text-blue-400 mr-2"></i> Contact.jsx
+                                    </div>
+                                    <div class="flex items-center py-1 pl-2 hover:bg-gray-800 rounded">
+                                        <i class="fas fa-file-code text-blue-400 mr-2"></i> App.jsx
+                                    </div>
+                                    <div class="flex items-center py-1 pl-2 hover:bg-gray-800 rounded">
+                                        <i class="fas fa-file-code text-blue-400 mr-2"></i> index.js
+                                    </div>
+                                    <div class="flex items-center py-1 pl-2 hover:bg-gray-800 rounded">
+                                        <i class="fas fa-file-alt text-green-400 mr-2"></i> package.json
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 class="font-medium text-gray-300">Code Preview</h3>
+                                <div class="text-sm text-gray-500">Home.jsx</div>
+                            </div>
+                            <div class="bg-gray-900 rounded p-3 overflow-auto max-h-64">
+                                <pre class="text-sm font-mono text-gray-300">
+<span class="text-purple-400">import</span> React <span class="text-purple-400">from</span> <span class="text-yellow-400">'react'</span>;
+<span class="text-purple-400">import</span> { Navbar } <span class="text-purple-400">from</span> <span class="text-yellow-400">'./components/Navbar'</span>;
+<span class="text-purple-400">import</span> { Footer } <span class="text-purple-400">from</span> <span class="text-yellow-400">'./components/Footer'</span>;
+
+<span class="text-purple-400">const</span> <span class="text-cyan-400">Home</span> = () => {
+    <span class="text-purple-400">return</span> (
+        &lt;<span class="text-blue-400">div</span> <span class="text-green-400">className</span>=<span class="text-yellow-400">"min-h-screen bg-gray-900 text-white"</span>&gt;
+            &lt;<span class="text-blue-400">Navbar</span> /&gt;
+            &lt;<span class="text-blue-400">main</span> <span class="text-green-400">className</span>=<span class="text-yellow-400">"container mx-auto px-4 py-8"</span>&gt;
+                &lt;<span class="text-blue-400">h1</span> <span class="text-green-400">className</span>=<span class="text-yellow-400">"text-4xl font-bold mb-6 text-cyan-400"</span>&gt;
+                    Welcome to My App
+                &lt;/<span class="text-blue-400">h1</span>&gt;
+                &lt;<span class="text-blue-400">p</span> <span class="text-green-400">className</span>=<span class="text-yellow-400">"text-lg mb-8"</span>&gt;
+                    This is a modern React application generated by Codora.
+                &lt;/<span class="text-blue-400">p</span>&gt;
+                &lt;<span class="text-blue-400">button</span> <span class="text-green-400">className</span>=<span class="text-yellow-400">"bg-cyan-600 hover:bg-cyan-700 text-white py-2 px-6 rounded transition-colors"</span>&gt;
+                    Get Started
+                &lt;/<span class="text-blue-400">button</span>&gt;
+            &lt;/<span class="text-blue-400">main</span>&gt;
+            &lt;<span class="text-blue-400">Footer</span> /&gt;
+        &lt;/<span class="text-blue-400">div</span>&gt;
+    );
+};
+
+<span class="text-purple-400">export</span> <span class="text-purple-400">default</span> Home;
+                                </pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Panel - Actions & Logs -->
+                <div class="space-y-6">
+                    <div class="bg-gray-800 rounded-lg border border-gray-700 p-6">
+                        <h3 class="font-bold text-lg mb-4 text-cyan-400">Project Generation Complete</h3>
+                        <p class="text-gray-400 mb-6">Your project has been successfully generated. You can now preview, export, or continue customizing.</p>
+                        
+                        <div class="space-y-3">
+                            <button class="w-full bg-cyan-600 hover:bg-cyan-700 text-white py-3 px-4 rounded flex items-center justify-between transition-colors">
+                                <span>Preview Project</span>
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="w-full bg-gray-700 hover:bg-gray-600 text-white py-3 px-4 rounded flex items-center justify-between transition-colors">
+                                <span>Export Project</span>
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="w-full bg-gray-700 hover:bg-gray-600 text-white py-3 px-4 rounded flex items-center justify-between transition-colors">
+                                <span>Push to GitHub</span>
+                                <i class="fab fa-github"></i>
+                            </button>
+                            <button class="w-full bg-gray-700 hover:bg-gray-600 text-white py-3 px-4 rounded flex items-center justify-between transition-colors">
+                                <span>Edit Configuration</span>
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-800 rounded-lg border border-gray-700 p-6">
+                        <h3 class="font-bold text-lg mb-4 text-cyan-400">Generation Log</h3>
+                        <div class="bg-gray-900 rounded p-3 h-64 overflow-y-auto">
+                            <div class="text-sm font-mono space-y-2">
+                                <div class="text-green-400">[SUCCESS] Project structure created</div>
+                                <div class="text-green-400">[SUCCESS] React application initialized</div>
+                                <div class="text-green-400">[SUCCESS] Pages generated: Home, About, Contact</div>
+                                <div class="text-green-400">[SUCCESS] Components created: Navbar, Footer</div>
+                                <div class="text-green-400">[SUCCESS] Styling configured with TailwindCSS</div>
+                                <div class="text-green-400">[SUCCESS] Project build completed</div>
+                                <div class="text-cyan-400">[INFO] Ready for preview and export</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-800 rounded-lg border border-gray-700 w-full max-w-md animate-fade-in">
+            <div class="p-4 border-b border-gray-700 flex justify-between items-center">
+                <h3 class="text-lg font-bold">Settings</h3>
+                <button id="close-settings" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-gray-300 mb-2">Theme</label>
+                        <select class="w-full bg-gray-700 border border-gray-600 rounded px-4 py-2 focus:border-cyan-400 focus:outline-none">
+                            <option>Dark</option>
+                            <option>Light</option>
+                            <option>System</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-300 mb-2">Editor Font Size</label>
+                        <input type="range" min="12" max="24" value="14" class="w-full">
+                    </div>
+                    
+                    <div>
+                        <label class="flex items-center space-x-3">
+                            <input type="checkbox" class="form-checkbox h-5 w-5 text-cyan-500 rounded">
+                            <span class="text-gray-300">Enable Animations</span>
+                        </label>
+                    </div>
+                    
+                    <div>
+                        <label class="flex items-center space-x-3">
+                            <input type="checkbox" class="form-checkbox h-5 w-5 text-cyan-500 rounded" checked>
+                            <span class="text-gray-300">Auto-save Projects</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 border-t border-gray-700 flex justify-end">
+                <button class="bg-cyan-600 hover:bg-cyan-700 text-white py-2 px-6 rounded transition-colors">
+                    Save Settings
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation between screens
+        document.getElementById('new-project-btn').addEventListener('click', function() {
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('software-catalog').classList.remove('hidden');
+        });
+        
+        document.getElementById('back-to-dashboard').addEventListener('click', function() {
+            document.getElementById('software-catalog').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+        });
+        
+        document.getElementById('back-to-catalog').addEventListener('click', function() {
+            document.getElementById('project-wizard').classList.add('hidden');
+            document.getElementById('software-catalog').classList.remove('hidden');
+        });
+        
+        document.getElementById('back-to-wizard').addEventListener('click', function() {
+            document.getElementById('generate-preview').classList.add('hidden');
+            document.getElementById('project-wizard').classList.remove('hidden');
+        });
+        
+        // Category selection
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.getElementById('software-catalog').classList.add('hidden');
+                document.getElementById('project-wizard').classList.remove('hidden');
+            });
+        });
+        
+        // Wizard navigation
+        let currentStep = 1;
+        const totalSteps = 7;
+        
+        function updateProgress() {
+            // Update dots
+            document.querySelectorAll('.progress-dot').forEach(dot => {
+                const step = parseInt(dot.dataset.step);
+                dot.classList.remove('active', 'completed');
+                
+                if (step < currentStep) {
+                    dot.classList.add('completed');
+                } else if (step === currentStep) {
+                    dot.classList.add('active');
+                }
+            });
+            
+            // Update lines
+            document.querySelectorAll('.progress-line').forEach(line => {
+                const step = parseInt(line.previousElementSibling?.dataset?.step || line.nextElementSibling?.dataset?.step);
+                
+                line.classList.remove('active', 'completed');
+                
+                if (step < currentStep) {
+                    line.classList.add('completed');
+                } else if (step === currentStep - 1) {
+                    line.classList.add('active');
+                }
+            });
+            
+            // Update wizard steps
+            document.querySelectorAll('.wizard-step').forEach(step => {
+                step.classList.remove('active');
+                if (parseInt(step.dataset.step) === currentStep) {
+                    step.classList.add('active');
+                }
+            });
+            
+            // Update navigation buttons
+            if (currentStep === 1) {
+                document.querySelector('.wizard-prev-btn').classList.add('hidden');
+            } else {
+                document.querySelector('.wizard-prev-btn').classList.remove('hidden');
+            }
+            
+            if (currentStep === totalSteps) {
+                document.querySelector('.wizard-next-btn').textContent = 'Generate Project';
+                document.querySelector('.wizard-next-btn').addEventListener('click', function() {
+                    document.getElementById('project-wizard').classList.add('hidden');
+                    document.getElementById('generate-preview').classList.remove('hidden');
+                });
+            } else {
+                document.querySelector('.wizard-next-btn').textContent = 'Next';
+                document.querySelector('.wizard-next-btn').onclick = nextStep;
+            }
+        }
+        
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateProgress();
+            }
+        }
+        
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateProgress();
+            }
+        }
+        
+        document.querySelector('.wizard-next-btn').addEventListener('click', nextStep);
+        document.querySelector('.wizard-prev-btn').addEventListener('click', prevStep);
+        
+        // Initialize wizard
+        updateProgress();
+        
+        // Settings modal
+        document.getElementById('settings-btn').addEventListener('click', function() {
+            document.getElementById('settings-modal').classList.remove('hidden');
+        });
+        
+        document.getElementById('close-settings').addEventListener('click', function() {
+            document.getElementById('settings-modal').classList.add('hidden');
+        });
+        
+        // Platform selection
+        document.querySelectorAll('.platform-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.platform-option').forEach(opt => {
+                    opt.classList.remove('bg-cyan-800', 'border-cyan-400');
+                });
+                this.classList.add('bg-cyan-800', 'border-cyan-400');
+            });
+        });
+        
+        // Layout selection
+        document.querySelectorAll('.layout-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.layout-option').forEach(opt => {
+                    opt.classList.remove('bg-cyan-800', 'border-cyan-400');
+                });
+                this.classList.add('bg-cyan-800', 'border-cyan-400');
+            });
+        });
+        
+        // Animation selection
+        document.querySelectorAll('.animation-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.animation-option').forEach(opt => {
+                    opt.classList.remove('bg-cyan-800', 'border-cyan-400');
+                });
+                this.classList.add('bg-cyan-800', 'border-cyan-400');
+            });
+        });
+        
+        // Font selection
+        document.querySelectorAll('.font-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.font-option').forEach(opt => {
+                    opt.classList.remove('bg-cyan-800', 'border-cyan-400');
+                });
+                this.classList.add('bg-cyan-800', 'border-cyan-400');
+            });
+        });
+        
+        // Theme selection
+        document.querySelectorAll('.theme-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.theme-option').forEach(opt => {
+                    opt.classList.remove('bg-cyan-800', 'border-cyan-400');
+                });
+                this.classList.add('bg-cyan-800', 'border-cyan-400');
+            });
+        });
+        
+        // Component selection
+        document.querySelectorAll('.component-option').forEach(option => {
+            option.addEventListener('click', function() {
+                this.classList.toggle('bg-cyan-800');
+                this.classList.toggle('border-cyan-400');
+            });
+        });
+    </script>
+</body>
+</html>
